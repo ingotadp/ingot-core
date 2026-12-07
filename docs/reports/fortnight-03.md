@@ -6,10 +6,10 @@
 - **Supervisor:** Ibrahim   
 - **Module:** CSC-44142 - MSc Computer Science Project (Keele University)   
 - **Project:** IngotADP - *A Governance-First Modular Hub-and-Spoke Application Delivery Platform*   
-- **Reporting Period:** Fortnight 3 (Weeks 5-6: 23 Nov - 07 Dec 2026)   
+- **Reporting Period:** Fortnight 3 (Weeks 5-6: 23 Nov - 06 Dec 2026)   
 - **Submission Date:** 08 December 2026   
 - **Target Milestone:** Milestone 2 (M2 - Platform MVP Build & Spoke Integration) - **In Progress (On Schedule)**   
-- **Repositories:** [`ingot-core`](https://github.com/ingotadp/ingot-core), [`ingot-secure`](https://github.com/ingotadp/ingot-secure), [`ingot-build`](https://github.com/ingotadp/ingot-build), [`ingot-observe`](https://github.com/ingotadp/ingot-observe), [`ingot-sandbox`](https://github.com/ingotadp/ingot-sandbox), [`.github`](https://github.com/ingotadp/.github)   
+- **Repositories:** [`github.com/ingotadp/ingot-core`](https://github.com/ingotadp/ingot-core), [`github.com/ingotadp/ingot-secure`](https://github.com/ingotadp/ingot-secure), [`github.com/ingotadp/ingot-build`](https://github.com/ingotadp/ingot-build), [`github.com/ingotadp/ingot-observe`](https://github.com/ingotadp/ingot-observe), [`github.com/ingotadp/ingot-sandbox`](https://github.com/ingotadp/ingot-sandbox), [`github.com/ingotadp/.github`](https://github.com/ingotadp/.github)   
 
 </div>
 
@@ -19,7 +19,7 @@
 
 <div align="left">
 
-During Fortnight 3 (Weeks 5-6), the project transitioned into Milestone 2 (Platform MVP Build & Spoke Integration) and completed the formative academic poster submission (`6.3: Formative Assessment - MSc Project Development Poster`) ahead of the 7 December deadline. Centralised Policy-as-Code enforcement from [`ingotadp/ingot-secure`](https://github.com/ingotadp/ingot-secure) (`@9e210d8`) was rolled out across every remaining repository in the organisation - [`ingot-build`](https://github.com/ingotadp/ingot-build), [`ingot-observe`](https://github.com/ingotadp/ingot-observe), [`ingot-sandbox`](https://github.com/ingotadp/ingot-sandbox), and [`.github`](https://github.com/ingotadp/.github) - alongside uniform `main` branch protection rules mandating `strict` status checks, `enforce_admins`, and ED25519 commit signatures across all six repositories. In addition, the container build and security validation pipeline was scaffolded in `ingot-build`, demonstrating automated pre-merge CVE detection and remediation via Trivy and OPA/Conftest.   
+During Fortnight 3 (Weeks 5-6), the project transitioned into Milestone 2 (Platform MVP Build & Spoke Integration) and completed the formative academic poster submission (`6.3: Formative Assessment - MSc Project Development Poster`) ahead of the 7 December deadline. Centralised Policy-as-Code enforcement from [`ingotadp/ingot-secure`](https://github.com/ingotadp/ingot-secure) (`@9e210d8`) was rolled out across every remaining repository in the organisation - [`github.com/ingotadp/ingot-build`](https://github.com/ingotadp/ingot-build), [`github.com/ingotadp/ingot-observe`](https://github.com/ingotadp/ingot-observe), [`github.com/ingotadp/ingot-sandbox`](https://github.com/ingotadp/ingot-sandbox), and [`github.com/ingotadp/.github`](https://github.com/ingotadp/.github) - alongside uniform `main` branch protection rules mandating `strict` status checks, `enforce_admins`, and ED25519 commit signatures across all six repositories. In addition, the container build and security validation pipeline was scaffolded in `ingot-build`, demonstrating automated pre-merge CVE detection and remediation via Trivy and OPA/Conftest.   
 
 </div>
 
@@ -35,12 +35,12 @@ All commits across every repository were cryptographically signed using ED25519 
 
 | Repository | Branch / PR | Merge Commit (`main`) | Deliverable & Verification Summary |
 | :--- | :--- | :--- | :--- |
-| `ingotadp/ingot-build` | `chore/onboard-ingot-secure-gate` (`c72f2c4`) -> **PR `#1`** (REST Squash) | `13b0f4056a8ce53d38801e77de7e6546da2e09a3` | Onboarded `ingot-build` to `reusable-security-gate.yml@9e210d8` with IaC scanning enabled; enforced branch protection. |
-| `ingotadp/ingot-observe` | `chore/onboard-ingot-secure-gate` (`7b48542`) -> **PR `#1`** (REST Squash) | `77ec06de2c807494b45f9e6b1049e482ac591240` | Onboarded `ingot-observe` to `reusable-security-gate.yml@9e210d8` with IaC scanning enabled; enforced branch protection. |
-| `ingotadp/ingot-sandbox` | `chore/onboard-ingot-secure-gate` (`0962afd`) -> **PR `#1`** (REST Squash) | `402e75b8d1f96d8c971f9564c17e511a2dc40b93` | Onboarded `ingot-sandbox` to `reusable-security-gate.yml@9e210d8` with IaC scanning enabled; enforced branch protection. |
-| `ingotadp/.github` | `chore/onboard-ingot-secure-gate` (`c4a9a89`) -> **PR `#1`** (REST Squash) | `89d235f46ac1c9ffe7325f2cc29cad75ce8d9a3e` | Onboarded organisation profile repository `.github` to `reusable-security-gate.yml@9e210d8`; enforced branch protection. |
-| `ingotadp/ingot-build` | `feat/container-build-pipeline` (`ba1ad1b`) -> **PR `#2`** (REST Squash) | `b59f94b7de0520a2a727797c362af8bb89b18dd9` | Scaffolded Go reference service (`cmd/ingot-ref`), non-root multi-stage `Dockerfile`, and `build.yml` (Conftest + Trivy). |
-| `ingotadp/ingot-build` | `fix/upgrade-go-builder-1-27` (`f91b25b`) -> **PR `#3`** (REST Squash) | `09f6209e0b748eba0cae90bcd7ddfbb816f404ab` | Upgraded builder stage from `golang:1.23-alpine` to `golang:1.27-alpine` to remediate 26 Trivy stdlib CVEs (`Pass`). |
+| `ingotadp/ingot-build` | `chore/onboard-ingot-secure-gate` (`c72f2c4`) → **PR `#1`** (REST Squash) | `13b0f4056a8ce53d38801e77de7e6546da2e09a3` | Onboarded `ingot-build` to `reusable-security-gate.yml@9e210d8` with IaC scanning enabled; enforced branch protection. |
+| `ingotadp/ingot-observe` | `chore/onboard-ingot-secure-gate` (`7b48542`) → **PR `#1`** (REST Squash) | `77ec06de2c807494b45f9e6b1049e482ac591240` | Onboarded `ingot-observe` to `reusable-security-gate.yml@9e210d8` with IaC scanning enabled; enforced branch protection. |
+| `ingotadp/ingot-sandbox` | `chore/onboard-ingot-secure-gate` (`0962afd`) → **PR `#1`** (REST Squash) | `402e75b8d1f96d8c971f9564c17e511a2dc40b93` | Onboarded `ingot-sandbox` to `reusable-security-gate.yml@9e210d8` with IaC scanning enabled; enforced branch protection. |
+| `ingotadp/.github` | `chore/onboard-ingot-secure-gate` (`c4a9a89`) → **PR `#1`** (REST Squash) | `89d235f46ac1c9ffe7325f2cc29cad75ce8d9a3e` | Onboarded organisation profile repository `.github` to `reusable-security-gate.yml@9e210d8`; enforced branch protection. |
+| `ingotadp/ingot-build` | `feat/container-build-pipeline` (`ba1ad1b`) → **PR `#2`** (REST Squash) | `b59f94b7de0520a2a727797c362af8bb89b18dd9` | Scaffolded Go reference service (`cmd/ingot-ref`), non-root multi-stage `Dockerfile`, and `build.yml` (Conftest + Trivy). |
+| `ingotadp/ingot-build` | `fix/upgrade-go-builder-1-27` (`f91b25b`) → **PR `#3`** (REST Squash) | `09f6209e0b748eba0cae90bcd7ddfbb816f404ab` | Upgraded builder stage from `golang:1.23-alpine` to `golang:1.27-alpine` to remediate 26 Trivy stdlib CVEs (`Pass`). |
 
 </div>
 
@@ -112,7 +112,7 @@ Established the hermetic workload build pipeline in `ingot-build` (PR `#2` and P
 
 ---
 
-## 5. Plan for the Upcoming Fortnight (Weeks 7-8: 08 Dec - 21 Dec 2026)
+## 5. Plan for the Upcoming Fortnight (Weeks 7-8: 07 Dec - 20 Dec 2026)
 
 <div align="left">
 
