@@ -23,7 +23,7 @@
 
 <div align="justify">
 
-`ingot-core` is the central hub of the IngotADP Hub-and-Spoke architecture. It establishes the shared Google Cloud Platform foundation consumed by every downstream spoke ([`ingot-secure`](https://github.com/ingotadp/ingot-secure), [`ingot-observe`](https://github.com/ingotadp/ingot-observe), [`ingot-build`](https://github.com/ingotadp/ingot-build), and [`ingot-sandbox`](https://github.com/ingotadp/ingot-sandbox)), provisioning versioned remote Terraform state storage and keyless GitHub Actions authentication via Google Cloud Workload Identity Federation (WIF). It also serves as the canonical home for platform Architecture Decision Records (ADRs), style guides, and engineering progress logs.   
+`ingot-core` is the central hub of the IngotADP Hub-and-Spoke architecture. It establishes the shared Google Cloud foundation consumed by every downstream spoke ([`ingot-secure`](https://github.com/ingotadp/ingot-secure), [`ingot-observe`](https://github.com/ingotadp/ingot-observe), [`ingot-build`](https://github.com/ingotadp/ingot-build), and [`ingot-sandbox`](https://github.com/ingotadp/ingot-sandbox)), provisioning versioned remote Terraform state storage and keyless GitHub Actions authentication via Google Cloud Workload Identity Federation (WIF). It also serves as the canonical home for platform Architecture Decision Records (ADRs), style guides, and engineering progress logs.   
 
 </div>
 
