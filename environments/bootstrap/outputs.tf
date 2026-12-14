@@ -22,3 +22,8 @@ output "runner_service_account_email" {
   description = "The email address of the service account impersonated by GitHub Actions."
   value       = module.workload_identity.service_account_email
 }
+
+output "spoke_runner_service_account_emails" {
+  description = "Map of spoke repository names to their dedicated federated Service Account emails."
+  value       = module.workload_identity.spoke_service_account_emails
+}

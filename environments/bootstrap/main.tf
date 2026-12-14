@@ -8,7 +8,7 @@ provider "google-beta" {
   region  = var.region
 }
 
-# Core APIs required for IAM federation, Resource Manager, and Cloud Storage
+# Core APIs required for IAM federation, Resource Manager, Cloud Storage, and Telemetry
 locals {
   required_services = [
     "cloudresourcemanager.googleapis.com",
@@ -16,7 +16,9 @@ locals {
     "iamcredentials.googleapis.com",
     "sts.googleapis.com",
     "storage.googleapis.com",
-    "serviceusage.googleapis.com"
+    "serviceusage.googleapis.com",
+    "logging.googleapis.com",
+    "monitoring.googleapis.com"
   ]
 }
 
@@ -53,6 +55,19 @@ module "workload_identity" {
     "roles/storage.admin",
     "roles/iam.workloadIdentityUser"
   ]
+
+  spoke_runners = {
+    "ingot-observe" = {
+      service_account_id = "ingot-observe-runner"
+      display_name       = "IngotADP Observe Spoke Runner"
+      roles = [
+        "roles/storage.objectAdmin",
+        "roles/logging.configWriter",
+        "roles/monitoring.editor",
+        "roles/serviceusage.serviceUsageViewer"
+      ]
+    }
+  }
 
   depends_on = [google_project_service.required_apis]
 }
