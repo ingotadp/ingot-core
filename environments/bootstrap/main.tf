@@ -8,7 +8,7 @@ provider "google-beta" {
   region  = var.region
 }
 
-# Core APIs required for IAM federation, Resource Manager, Cloud Storage, and Telemetry
+# Core APIs required for IAM federation, Resource Manager, Storage, Telemetry, Registry, and Sandbox Runtime
 locals {
   required_services = [
     "cloudresourcemanager.googleapis.com",
@@ -18,7 +18,9 @@ locals {
     "storage.googleapis.com",
     "serviceusage.googleapis.com",
     "logging.googleapis.com",
-    "monitoring.googleapis.com"
+    "monitoring.googleapis.com",
+    "artifactregistry.googleapis.com",
+    "run.googleapis.com"
   ]
 }
 
@@ -64,6 +66,26 @@ module "workload_identity" {
         "roles/storage.objectAdmin",
         "roles/logging.configWriter",
         "roles/monitoring.editor",
+        "roles/serviceusage.serviceUsageViewer"
+      ]
+    }
+    "ingot-build" = {
+      service_account_id = "ingot-build-runner"
+      display_name       = "IngotADP Build Spoke Runner"
+      roles = [
+        "roles/storage.objectAdmin",
+        "roles/artifactregistry.admin",
+        "roles/serviceusage.serviceUsageViewer"
+      ]
+    }
+    "ingot-sandbox" = {
+      service_account_id = "ingot-sandbox-runner"
+      display_name       = "IngotADP Sandbox Spoke Runner"
+      roles = [
+        "roles/storage.objectAdmin",
+        "roles/run.admin",
+        "roles/iam.serviceAccountUser",
+        "roles/artifactregistry.reader",
         "roles/serviceusage.serviceUsageViewer"
       ]
     }
