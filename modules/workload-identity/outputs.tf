@@ -12,3 +12,8 @@ output "service_account_email" {
   description = "The email address of the federated Service Account."
   value       = google_service_account.main.email
 }
+
+output "spoke_service_account_emails" {
+  description = "Map of spoke repository names to their federated Service Account email addresses."
+  value       = { for repo, sa in google_service_account.spoke_runners : repo => sa.email }
+}

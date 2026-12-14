@@ -32,3 +32,12 @@ resource "google_service_account" "main" {
   display_name = "IngotADP GitHub Actions Runner"
   description  = "Service account assumed by GitHub Actions via Workload Identity Federation."
 }
+
+resource "google_service_account" "spoke_runners" {
+  for_each = var.spoke_runners
+
+  project      = var.project_id
+  account_id   = each.value.service_account_id
+  display_name = each.value.display_name
+  description  = "Service account assumed by GitHub Actions in ${var.github_org}/${each.key} via Workload Identity Federation."
+}

@@ -41,3 +41,13 @@ variable "roles" {
     "roles/iam.workloadIdentityUser"
   ]
 }
+
+variable "spoke_runners" {
+  description = "Map of spoke repository names to their dedicated service account IDs and project IAM roles."
+  type = map(object({
+    service_account_id = string
+    display_name       = string
+    roles              = list(string)
+  }))
+  default = {}
+}
